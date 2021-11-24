@@ -114,6 +114,7 @@ ath_mem_config(void)
 	extern uint32_t *ath_ddr_tap_cal(void);
 
 #if !defined(CONFIG_ATH_EMULATION)
+#if !defined(CONFIG_RAM_BOOT)
 	type = ath_ddr_initial_config(CFG_DDR_REFRESH_VAL);
 
 	tap = ath_ddr_tap_cal();
@@ -125,7 +126,9 @@ ath_mem_config(void)
 	tap = (uint32_t *)TAP_CONTROL_0_ADDRESS;
 	prmsg("Tap values = (0x%x, 0x%x, 0x%x, 0x%x)\n",
 		tap[0], tap[2], tap[2], tap[3]);
-
+#else
+	prmsg("\nUBOOT from RAM, skip CPU/DDR init\n");
+#endif
 	/* Take WMAC out of reset */
 	reg32 = ath_reg_rd(RST_RESET_ADDRESS);
 	reg32 = reg32 & ~RST_RESET_RTC_RESET_SET(1);
