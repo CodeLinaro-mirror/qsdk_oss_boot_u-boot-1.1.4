@@ -358,6 +358,9 @@ int do_nandboot(cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
 
 	cnt = (ntohl(hdr->ih_size) + sizeof (image_header_t));
 #ifdef CONFIG_SECURITY_BOOT
+#ifdef CONFIG_ANTI_ROLLBACK
+	cnt += sizeof(anti_rollback_head_t);
+#endif
 	cnt += 512;
 #endif
 

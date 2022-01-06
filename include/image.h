@@ -136,6 +136,10 @@
 #define IH_MAGIC	0x27051956	/* Image Magic Number		*/
 #define IH_NMLEN		32	/* Image Name Length		*/
 
+#ifdef CONFIG_ANTI_ROLLBACK
+#define IH_AR_MAGIC	0x1ef1e916	/* Image Magic Number for anti rollback	*/
+#endif
+
 /*
  * all data in network byte order (aka natural aka bigendian)
  */

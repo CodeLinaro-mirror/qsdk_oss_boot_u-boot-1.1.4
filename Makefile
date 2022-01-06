@@ -2096,6 +2096,9 @@ endif
 ifeq ($(RAM_BOOT), 1)
 	@echo "#define CONFIG_RAM_BOOT 1" >>include/config.h
 endif
+ifeq ($(ANTI_ROLLBACK), 1)
+	@echo "#define CONFIG_ANTI_ROLLBACK 1" >>include/config.h
+endif
 	@./mkconfig -a board953x mips mips board953x atheros
 
 ap120_config			: 	unconfig

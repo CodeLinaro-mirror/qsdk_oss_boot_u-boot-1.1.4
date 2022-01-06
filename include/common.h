@@ -223,6 +223,27 @@ static inline int ath_sign_verify(u32 k_addr, image_header_t *hdr)
 }
 #endif
 
+/* common/ath_anti_rollback.c */
+#ifdef CONFIG_ANTI_ROLLBACK
+#define STR_ROLLBACK_VERSION	"ar_version"
+
+typedef struct anti_rollback_head {
+	int magic;
+	int version;
+} anti_rollback_head_t;
+
+typedef enum {
+	ANTI_ROLLBACK_DISENABLED = -1,
+} anti_rollback_err_t;
+
+int ath_anti_rollback(u32 k_addr, image_header_t *hdr);
+#else
+static inline int ath_anti_rollback(u32 k_addr, image_header_t *hdr)
+{
+	return 0;
+}
+#endif
+
 extern ulong load_addr;		/* Default Load Address */
 
 /* common/cmd_nvedit.c */

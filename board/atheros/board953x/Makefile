@@ -88,6 +88,10 @@ ifeq ($(SECURITY_BOOT),1)
 OBJS   += ../common/ath_sign_verify.o
 endif
 
+ifeq ($(ANTI_ROLLBACK),1)
+OBJS   += ../common/ath_anti_rollback.o
+endif
+
 SOBJS	= ../common/953x.o ../common/tap-953x.o
 
 $(LIB):	.depend $(OBJS) $(SOBJS) $(EXTRA_OBJS)

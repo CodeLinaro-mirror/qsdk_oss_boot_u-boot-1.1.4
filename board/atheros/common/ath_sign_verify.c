@@ -281,6 +281,9 @@ static int kernel_sign_verify(u32 k_addr, u32 k_len, u8 *k_sign)
 int ath_sign_verify(u32 k_addr, image_header_t *hdr)
 {
 	u32 k_len = ntohl(hdr->ih_size) + sizeof(*hdr);
+#ifdef CONFIG_ANTI_ROLLBACK
+	k_len += sizeof(anti_rollback_head_t);
+#endif
 	u8 *k_sign = (u8 *)(k_addr + k_len);
 	u8 *r_sign = k_sign + 256;
 
