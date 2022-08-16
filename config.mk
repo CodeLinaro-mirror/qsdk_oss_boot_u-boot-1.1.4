@@ -209,6 +209,9 @@ CFLAGS := $(CFLAGS) -DPCI_66M
 endif
 
 CFLAGS += $(UBOOT_GCC_4_3_3_EXTRA_CFLAGS) -g
+ifeq ($(findstring 7.5,$(shell $(CC) --version)),7.5)
+CFLAGS += -std=gnu89
+endif
 
 #########################################################################
 
