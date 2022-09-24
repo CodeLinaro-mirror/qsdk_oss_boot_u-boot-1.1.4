@@ -33,7 +33,7 @@ static int ath_set_current_fw_version(unsigned int version)
 	char buf[5];
 
 	printf("set anti rollback version\n");
-	snprintf (buf, sizeof(buf), "%d", version);
+	sprintf (buf, "%d", version);
 	setenv(STR_ROLLBACK_VERSION, buf);
 	return saveenv();
 }
