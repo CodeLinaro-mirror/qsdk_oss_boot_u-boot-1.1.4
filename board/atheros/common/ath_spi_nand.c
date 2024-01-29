@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2014, 2016 The Linux Foundation. All rights reserved.
+ * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -930,6 +931,23 @@ static struct nand_ecclayout ath_spi_nand_oob_64_win = {
 	.oobfree	= { { 4, 4 }, { 20, 4 }, { 36, 4 }, { 52, 4 } },
 };
 
+static struct nand_ecclayout ath_spi_nand_oob_128_win = {
+    .eccbytes       = 64,
+    .eccpos         = { 64, 65, 66, 67, 68, 69, 70, 71,
+        72, 73, 74, 75, 76, 77, 78, 79,
+        80, 81, 82, 83, 84, 85, 86, 87,
+        88, 89, 90, 91, 92, 93, 94, 95,
+        96, 97, 98, 99, 100, 101, 102, 103,
+        104, 105, 106, 107, 108, 109, 110, 111,
+        112, 113, 114, 115, 116, 117, 118, 119,
+        120, 121, 122, 123, 124, 125, 126, 127},
+
+    /* Not including spare regions that are not ECC-ed */
+    .oobavail       = 48,
+    .oobfree        = { {4, 12}, {20, 12}, {36, 12}, {52, 12}},
+};
+
+
 static struct nand_ecclayout ath_spi_nand_oob_64_esmt = {
 	.eccbytes	= 28,
 	.eccpos		= { 1, 2, 3, 4, 5, 6, 7,
@@ -1501,6 +1519,14 @@ static struct ath_spi_nand_priv ath_spi_nand_ids[] = {
 		(128 << 20),			/* 1G bit */
 		64,				/* oob size */
 	},
+	{ /* Winbond - W25N04KV */
+		0xef,				/* manufacturer code */
+		{ 0xaa, 0x23, 0x00, 0x00 },	/* Device id */
+		0x02,				/* ecc error code */
+		(512 << 20),			/* 4G bit */
+		128,				/* oob size */
+	},
+
 	{ /* Fudan - FM25G01B */
 		0xa1,				/* manufacturer code */
 		{ 0xd1, 0x00, 0x00, 0x00 },	/* Device id */
@@ -1599,7 +1625,11 @@ done:
 		}
 		break;
 	case 0xef:
-		priv->ecc_layout = &ath_spi_nand_oob_64_win;
+		if (priv->did[1] == 0x21)
+			priv->ecc_layout = &ath_spi_nand_oob_64_win;
+		else
+			priv->ecc_layout = &ath_spi_nand_oob_128_win;
+
 		priv->ecc_status = ath_spi_nand_eccsr_common;
 		priv->read_rdm_addr = ath_spi_read_rdm_addr_commom;
 		priv->program_load = ath_spi_program_load_win;
