@@ -1470,16 +1470,30 @@ static struct ath_spi_nand_priv ath_spi_nand_ids[] = {
 		(128 << 20),			/* 1G bit */
 		64,				/* oob size */
 	},
-	{ /* Giga Device version c - GD5F1GQ4XC */
+	{ /* Giga Device version c - GD5F1GQ4R */
 		0xc8,				/* manufacturer code */
-		{ 0xa1, 0xb1, 0x00, 0x00 },	/* Device id */
+		{ 0xa1, 0x48, 0x00, 0x00 },	/* Device id */
 		0x07,				/* ecc error code */
 		(128 << 20),			/* 1G bit */
 		128,				/* oob size */
 	},
-	{ /* Giga Device version c - GD5F2GQ4XC */
+	{ /* Giga Device version c - GD5F2GQ4R */
 		0xc8,				/* manufacturer code */
-		{ 0xa2, 0xb2, 0x00, 0x00 },	/* Device id */
+		{ 0xa2, 0x48, 0x00, 0x00 },	/* Device id */
+		0x07,				/* ecc error code */
+		(256 << 20),			/* 2G bit */
+		128,				/* oob size */
+	},
+	{ /* Giga Device version c - GD5F1GQ4U */
+		0xc8,				/* manufacturer code */
+		{ 0xb1, 0x48, 0x00, 0x00 },	/* Device id */
+		0x07,				/* ecc error code */
+		(128 << 20),			/* 1G bit */
+		128,				/* oob size */
+	},
+	{ /* Giga Device version c - GD5F2GQ4U */
+		0xc8,				/* manufacturer code */
+		{ 0xb2, 0x48, 0x00, 0x00 },	/* Device id */
 		0x07,				/* ecc error code */
 		(256 << 20),			/* 2G bit */
 		128,				/* oob size */
@@ -1545,7 +1559,8 @@ static struct ath_spi_nand_priv ath_spi_nand_ids[] = {
 };
 
 #define vendor_id(x)		(((x) >> 16) & 0xff)
-#define device_id(x)		(((x) >> 8) & 0xff)
+#define device_id0(x)		(((x) >> 8) & 0xff)
+#define device_id1(x)		((x) & 0xff)
 #define ARRAY_SIZE(x)		(sizeof(x) / sizeof((x)[0]))
 
 static void *ath_spi_nand_priv_init(void)
@@ -1565,7 +1580,8 @@ static void *ath_spi_nand_priv_init(void)
 				if (!ath_spi_nand_ids[i].did[j])
 					break;
 
-				if (device_id(id) == ath_spi_nand_ids[i].did[j]) {
+				if (device_id0(id) == ath_spi_nand_ids[i].did[j]
+						&& device_id1(id) == ath_spi_nand_ids[i].did[j+1]) {
 					priv = &ath_spi_nand_ids[i];
 					goto done;
 				}
