@@ -2066,6 +2066,9 @@ ifeq ($(ATH_DUAL_FLASH), 1)
 ifeq ($(ATH_SPI_NAND), 1)
 	@echo '#define ATH_SPI_NAND             1'      >>include/config.h
 	@echo '#define CONFIG_ATH_SPI_NAND_CS_GPIO  $(ATH_SPI_NAND_CS_GPIO) '>> include/config.h
+ifdef SPI_NAND_FLASH_SIZE
+	@echo "#define SPI_NAND_FLASH_SIZE $(SPI_NAND_FLASH_SIZE)" >>include/config.h
+endif
 endif
 endif
 
