@@ -192,7 +192,7 @@
 #					define ATH_UBI_ARGS	" ubi.mtd=5,2048 root=/dev/mtdblock8 "
 #				endif
 #			endif
-#			define ATH_F_LEN        0x2200000
+#			define ATH_F_LEN        0x2300000
 #			define ATH_F_ADDR       0x300000
 #			define ATH_K_ADDR       0x0
 #			define ATH_K_LEN        0x300000
