@@ -1515,14 +1515,14 @@ static struct ath_spi_nand_priv ath_spi_nand_ids[] = {
 	},
 	{ /* Macronix - MX35LF1GE4AB */
 		0xc2,				/* manufacturer code */
-		{ 0x12, 0x00, 0x00, 0x00 },	/* Device id */
+		{ 0x12, 0xc2, 0x00, 0x00 },	/* Device id */
 		0x02,				/* ecc error code */
 		(128 << 20),			/* 1G bit */
 		64,				/* oob size */
 	},
 	{ /* Macronix - MX35LF2GE4AB */
 		0xc2,				/* manufacturer code */
-		{ 0x22, 0x00, 0x00, 0x00 },	/* Device id */
+		{ 0x22, 0xc2, 0x00, 0x00 },	/* Device id */
 		0x02,				/* ecc error code */
 		(256 << 20),			/* 2G bit */
 		64,				/* oob size */
